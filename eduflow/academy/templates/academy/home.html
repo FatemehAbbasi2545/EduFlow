@@ -1,0 +1,50 @@
+{% extends 'academy/base.html' %}
+
+{% block title %}EduFlow | یادگیری، ساده‌تر از همیشه{% endblock %}
+
+{% block content %}
+<section class="hero section-container">
+    <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> پلتفرم یادگیری نسل جدید</div>
+        <h1>دانش آینده‌ات را<br><em>امروز</em> شروع کن.</h1>
+        <p>دوره‌های کاربردی را از مدرس‌های باتجربه یاد بگیر و هر روز یک قدم به هدف‌هایت نزدیک‌تر شو.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'course_list' %}">مشاهده دوره‌ها <span>←</span></a>
+            <a class="text-link" href="#why-us">چرا EduFlow؟ <span>↓</span></a>
+        </div>
+        <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><span>م</span><span>س</span><span>ع</span><span>+</span></div>
+            <div><strong>یادگیری با همراهی واقعی</strong><small>جامعه‌ای برای رشد و پیشرفت</small></div>
+        </div>
+    </div>
+    <div class="hero-art" aria-label="تصویر تزئینی مسیر یادگیری">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="floating-card card-top"><span class="mini-icon mint">✦</span><div><strong>یادگیری مداوم</strong><small>هر روز بهتر از دیروز</small></div></div>
+        <div class="learning-illustration"><div class="illustration-sun"></div><div class="illustration-hill hill-back"></div><div class="illustration-hill hill-front"></div><div class="illustration-person"></div><div class="illustration-book">✦</div></div>
+        <div class="floating-card card-bottom"><span class="mini-icon coral">✓</span><div><strong>پیشرفتت را ببین</strong><small>مسیرت همیشه روشن است</small></div></div>
+    </div>
+</section>
+
+<section id="why-us" class="stats-strip section-container">
+    <div><strong>{{ course_count }}+</strong><span>دوره کاربردی</span></div>
+    <div><strong>۱۰۰٪</strong><span>یادگیری با تمرکز</span></div>
+    <div><strong>۲۴/۷</strong><span>دسترسی به محتوا</span></div>
+    <div><strong>∞</strong><span>فرصت رشد</span></div>
+</section>
+
+<section class="course-section section-container">
+    <div class="section-heading"><div><span class="section-kicker">انتخاب سردبیر</span><h2>از اینجا شروع کن</h2></div><a class="text-link" href="{% url 'course_list' %}">مشاهده همه دوره‌ها <span>←</span></a></div>
+    <div class="course-grid">
+        {% for course in featured_courses %}
+        <article class="course-card">
+            <a class="course-cover cover-{{ forloop.counter }}" href="{% url 'course_detail' course.id %}"><span class="cover-label">EduFlow class</span><span class="cover-number">۰{{ forloop.counter }}</span><span class="cover-arrow">↗</span></a>
+            <div class="course-card-body"><div class="course-meta"><span>{{ course.lessons.count }} درس</span><span>•</span><span>پرمخاطب</span></div><h3><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h3><p>با تدریس {{ course.teacher.get_full_name|default:course.teacher.username }}</p></div>
+        </article>
+        {% empty %}
+        <div class="empty-state"><span class="empty-icon">✦</span><h3>اولین دوره در راه است</h3><p>به‌زودی محتوای ارزشمند مدرس‌ها اینجا نمایش داده می‌شود.</p><a class="button button-secondary" href="/admin/academy/course/add/">افزودن دوره</a></div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mentors-banner section-container"><div><span class="section-kicker light">برای مدرس‌ها</span><h2>دانشت را با دیگران به اشتراک بگذار.</h2><p>دوره‌ات را بساز، جامعه خودت را رشد بده و به یادگیری دیگران کمک کن.</p></div><a class="button button-light" href="/admin/academy/course/add/">ساخت دوره <span>←</span></a></section>
+{% endblock %}

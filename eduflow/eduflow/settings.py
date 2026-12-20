@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-$k5!!xlkv4+%hk5^$h7i*21mrl7*#_3$ohs%)8_*2r6x^jm9*6'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['127.0.0.1','localhost']
 
@@ -58,7 +58,7 @@ ROOT_URLCONF = 'eduflow.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'academy' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

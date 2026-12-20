@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduFlow؛ فضای ساده و حرفه‌ای برای یادگیری آنلاین">
+    <title>{% block title %}EduFlow | یادگیری، ساده‌تر از همیشه{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'academy/css/app.css' %}">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="topbar">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark">E</span>
+                <span>Edu<span>Flow</span></span>
+            </a>
+            <nav class="main-nav" aria-label="منوی اصلی">
+                <a href="{% url 'home' %}">خانه</a>
+                <a href="{% url 'course_list' %}">کشف دوره‌ها</a>
+                <a href="/admin/">ورود مدرس</a>
+            </nav>
+            <a class="nav-cta" href="{% url 'course_list' %}">شروع یادگیری <span>←</span></a>
+        </header>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <div class="footer-brand">
+                <a class="brand" href="{% url 'home' %}">
+                    <span class="brand-mark">E</span>
+                    <span>Edu<span>Flow</span></span>
+                </a>
+                <p>مسیر یادگیری خودت را بساز.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{% url 'course_list' %}">همه دوره‌ها</a>
+                <a href="/admin/">پنل مدیریت</a>
+            </div>
+            <p class="copyright">© ۲۰۲۶ EduFlow</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends 'academy/base.html' %}
+
+{% block title %}{{ course.title }} | EduFlow{% endblock %}
+
+{% block content %}
+<section class="detail-hero section-container"><div class="detail-cover cover-2"><span class="cover-label">EduFlow class</span><span class="cover-number">۰۱</span></div><div class="detail-copy"><a class="back-link" href="{% url 'course_list' %}">→ بازگشت به دوره‌ها</a><span class="section-kicker">دوره آموزشی</span><h1>{{ course.title }}</h1><p class="detail-description">{{ course.description }}</p><div class="instructor"><span class="instructor-avatar">{{ course.teacher.username|first|upper }}</span><div><small>مدرس دوره</small><strong>{{ course.teacher.get_full_name|default:course.teacher.username }}</strong></div></div><a class="button button-primary" href="#lessons">شروع دوره <span>←</span></a></div></section>
+<section id="lessons" class="lessons-section section-container"><div class="lessons-header"><div><span class="section-kicker">مسیر دوره</span><h2>درس‌های دوره</h2></div><span class="lesson-count">{{ course.lessons.count }} درس</span></div><div class="lesson-list">{% for lesson in course.lessons.all %}<article class="lesson-row"><span class="lesson-index">{{ forloop.counter|stringformat:'02d' }}</span><div><h3>{{ lesson.title }}</h3><p>{{ lesson.content|truncatewords:18 }}</p></div><span class="lesson-play">▶</span></article>{% empty %}<div class="empty-state compact"><h3>درس‌ها به‌زودی اضافه می‌شوند.</h3></div>{% endfor %}</div></section>
+{% endblock %}
