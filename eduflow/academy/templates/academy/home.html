@@ -38,7 +38,13 @@
         {% for course in featured_courses %}
         <article class="course-card">
             <a class="course-cover cover-{{ forloop.counter }}" href="{% url 'course_detail' course.id %}"><span class="cover-label">EduFlow class</span><span class="cover-number">۰{{ forloop.counter }}</span><span class="cover-arrow">↗</span></a>
-            <div class="course-card-body"><div class="course-meta"><span>{{ course.lessons.count }} درس</span><span>•</span><span>پرمخاطب</span></div><h3><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h3><p>با تدریس {{ course.teacher.get_full_name|default:course.teacher.username }}</p></div>
+            <div class="course-card-body">
+                <div class="course-meta"><span>{{ course.lessons.count }} درس</span>
+                    <span>•</span><span>پرمخاطب</span>
+                </div><h3>
+                    <a href="{% url 'course_detail' course.id %}">{{ course.title }}</a>
+                </h3>
+                <p>با تدریس {{ course.teacher.get_full_name|default:course.teacher.username }}</p></div>
         </article>
         {% empty %}
         <div class="empty-state"><span class="empty-icon">✦</span><h3>اولین دوره در راه است</h3><p>به‌زودی محتوای ارزشمند مدرس‌ها اینجا نمایش داده می‌شود.</p><a class="button button-secondary" href="/admin/academy/course/add/">افزودن دوره</a></div>

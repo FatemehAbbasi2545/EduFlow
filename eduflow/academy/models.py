@@ -27,7 +27,7 @@ class Lesson(models.Model):
 class Enrollment(models.Model):
     student = models.ForeignKey(User, on_delete=models.CASCADE, related_name='enrollments')
 
-    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='students')
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='enrollments')
 
     date_joined = models.DateTimeField(auto_now_add=True)
  
@@ -36,4 +36,9 @@ class Enrollment(models.Model):
 
     def __str__(self):
         return f'{self.student.username} -> {self.course.title}'
+
+
+
+
+
 

@@ -3,7 +3,44 @@
 {% block title %}دوره‌ها | EduFlow{% endblock %}
 
 {% block content %}
-<section class="page-intro section-container"><span class="section-kicker">کتابخانه یادگیری</span><h1>دوره‌ای برای<br><em>قدم بعدی</em> تو.</h1><p>موضوعی را انتخاب کن و با دوره‌های کوتاه و کاربردی، مهارت بعدی‌ات را بساز.</p><form class="search-form" method="get"><input type="search" name="q" value="{{ query }}" placeholder="جست‌وجوی عنوان دوره..." aria-label="جست‌وجوی دوره"><button type="submit">جست‌وجو</button></form></section>
-<section class="course-section section-container list-section"><div class="section-heading"><div><span class="section-kicker">{{ courses|length }} نتیجه</span><h2>{% if query %}نتایج جست‌وجو برای «{{ query }}»{% else %}همه دوره‌ها{% endif %}</h2></div></div><div class="course-grid course-grid-wide">
-{% for course in courses %}<article class="course-card"><a class="course-cover cover-{{ forloop.counter|divisibleby:3|yesno:'3,1' }}" href="{% url 'course_detail' course.id %}"><span class="cover-label">EduFlow class</span><span class="cover-number">{{ forloop.counter|stringformat:'02d' }}</span><span class="cover-arrow">↗</span></a><div class="course-card-body"><div class="course-meta"><span>{{ course.lessons.count }} درس</span><span>•</span><span>{{ course.created_at|date:'Y/m/d' }}</span></div><h3><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h3><p>با تدریس {{ course.teacher.get_full_name|default:course.teacher.username }}</p></div></article>{% empty %}<div class="empty-state"><span class="empty-icon">⌕</span><h3>دوره‌ای پیدا نشد</h3><p>عبارت دیگری را امتحان کن یا همه دوره‌ها را ببین.</p><a class="button button-secondary" href="{% url 'course_list' %}">پاک کردن جست‌وجو</a></div>{% endfor %}</div></section>
+<section class="page-intro section-container">
+    <span class="section-kicker">کتابخانه یادگیری</span>
+    <h1>دوره‌ای برای<br><em>قدم بعدی</em> تو.</h1>
+    <p>موضوعی را انتخاب کن و با دوره‌های کوتاه و کاربردی، مهارت بعدی‌ات را بساز.</p>
+    <form class="search-form" method="get">
+        <input type="search" name="q" value="{{ query }}" placeholder="جست‌وجوی عنوان دوره..." aria-label="جست‌وجوی دوره">
+        <button type="submit">جست‌وجو</button>
+    </form>
+</section>
+
+<section class="course-section section-container list-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-kicker">{{ courses|length }} نتیجه</span>
+            <h2>{% if query %}نتایج جست‌وجو برای «{{ query }}»{% else %}همه دوره‌ها{% endif %}   
+            </h2>
+        </div>
+    </div>
+    <div class="course-grid course-grid-wide">
+{% for course in courses %}
+<article class="course-card">
+    <a class="course-cover cover-{{ forloop.counter|divisibleby:3|yesno:'3,1' }}" href="{% url 'course_detail' course.id %}">
+        <span class="cover-label">EduFlow class</span>
+        <span class="cover-number">{{ forloop.counter|stringformat:'02d' }}</span>
+        <span class="cover-arrow">↗</span></a><div class="course-card-body">
+            <div class="course-meta"><span>{{ course.lessons.count }} درس</span>
+                <span>•</span><span>{{ course.created_at|date:'Y/m/d' }}</span>
+            </div><h3><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a>
+            </h3><p>با تدریس {{ course.teacher.get_full_name|default:course.teacher.username }}</p></div></article>
+            {% empty %}<div class="empty-state">
+                <span class="empty-icon">⌕</span><h3>دوره‌ای پیدا نشد</h3><p>عبارت دیگری را امتحان کن یا همه دوره‌ها را ببین.</p><a class="button button-secondary" href="{% url 'course_list' %}">پاک کردن جست‌وجو</a></div>
+{% endfor %}</div></section>
+
 {% endblock %}
+
+
+
+
+
+
+
