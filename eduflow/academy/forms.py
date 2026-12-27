@@ -14,6 +14,7 @@ class CourseSearchForm(forms.Form):
         )
     )
 
+
 class CourseForm(forms.ModelForm):
     class Meta:
         model = Course
@@ -23,6 +24,7 @@ class CourseForm(forms.ModelForm):
             'description': 'توضیحات دوره'
         },
         widgets = {'description': forms.Textarea(attrs={'rows': 6})}
+
 
 class LessonForm(forms.ModelForm):
     class Meta:

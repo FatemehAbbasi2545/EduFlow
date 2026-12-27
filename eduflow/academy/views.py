@@ -1,6 +1,8 @@
+from django.shortcuts import get_object_or_404
 from django.views.generic import TemplateView, ListView, DetailView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse
+from django.utils.functional import cached_property
 
 from .models import Course, Lesson
 from .forms import CourseSearchForm, CourseForm, LessonForm
@@ -16,6 +18,7 @@ class HomeView(TemplateView):
         context['course_count'] = courses.count()
         return context
 
+    
 class CourseListView(ListView):
     model = Course
     template_name = 'academy/course_list.html'
@@ -38,6 +41,7 @@ class CourseListView(ListView):
         context['query'] = self.query
         return context
 
+
 class CourseDetailView(DetailView):
     model = Course
     template_name = 'academy/course_detail.html'
@@ -52,7 +56,6 @@ class TeacherRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
         return user.is_teacher or user.is_superuser
     
 
-
 class CourseCreateView(TeacherRequiredMixin, CreateView):
     model = Course
     form_class = CourseForm
@@ -66,8 +69,25 @@ class CourseCreateView(TeacherRequiredMixin, CreateView):
     def get_success_url(self):
         return reverse('course_detail', kwargs={'course_id': self.object.pk})
 
+
 class LessonCreateView(TeacherRequiredMixin, CreateView):
     model = Lesson
     form_class = LessonForm
-    template_name = 'academy/lesson_form.html'
+    extra_context = {'heading': 'افزودن درس'}
+    template_name = 'academy/create_form.html.html'
 
+    @cached_property
+    def course(self):
+        return get_object_or_404(
+            Course, pk=self.kwargs['course_id'], teacher=self.request.user
+        )
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(course=self.course, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.course = self.course
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse('course_detail', kwargs={'course_id': self.course.pk})

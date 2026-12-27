@@ -1,0 +1,14 @@
+
+{% extends 'academy/base.html' %}
+{% block title %}{{ heading }} | EduFlow{% endblock %}
+{% block content %}
+<section class="section-container editor">
+    <h1>{{ heading }}{% if course %} برای «{{ course.title }}»{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="button button-primary" type="submit">{{ heading }}</button>
+    </form>
+</section>
+{% endblock %}
