@@ -1,7 +1,9 @@
-from django.shortcuts import render, get_object_or_404
-from django.views.generic import TemplateView, TemplateView, ListView, DetailView
+from django.views.generic import TemplateView, ListView, DetailView, CreateView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.urls import reverse
 
-from .models import Course
+from .models import Course, Lesson
+from .forms import CourseSearchForm, CourseForm, LessonForm
 
 class HomeView(TemplateView):
     template_name = 'academy/home.html'
@@ -14,48 +16,58 @@ class HomeView(TemplateView):
         context['course_count'] = courses.count()
         return context
 
- 
-def course_list(request):
-    courses = Course.objects.select_related('teacher').prefetch_related('lessons')
-    query = request.GET.get('q', '').strip()
-    if query:
-        courses = courses.filter(title__icontains=query)
+class CourseListView(ListView):
+    model = Course
+    template_name = 'academy/course_list.html'
+    context_object_name = 'courses'
+    queryset = Course.objects.select_related('teacher').prefetch_related('lessons')
+    ordering = 'created_at'
 
-    return render(request, 'academy/course_list.html', {
-      'courses': courses.order_by('created_at'),
-      'query': query
-    })
+    def get_queryset(self):
+        courses = super().get_queryset()
+        self.search_form = CourseSearchForm(self.request.GET or None)
+        self.query = ''
+        if self.search_form.is_valid():
+            self.query = self.search_form.cleaned_data['q']
+        if self.query:
+            courses = courses.filter(title__icontains=self.query)
+        return courses
 
-def course_detail(request, course_id):
-    course = get_object_or_404(
-        Course.objects.select_related('teacher').prefetch_related('lessons'),
-        id=course_id
-    )
-    return render(request, 'academy/course_detail.html', {'course':course})
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['query'] = self.query
+        return context
 
-
-
-# class CourseListView(ListView):
-#     model = Course
-#     template_name = 'academy/course_list.html'
-#     context_object_name = 'courses'
-
-#     def get_queryset(self):
-#         queryset = Course.objects.select_related('teacher').prefetch_related('lessons')
-#         self.query = self.request.GET.get('q', '').strip()
-#         if self.query:
-#             queryset = queryset.filter(title__icontains=self.query)
-#         return queryset.order_by('created_at')
-
-#     def get_context_data(self, **kwargs):
-#         context = super().get_context_data(**kwargs)
-#         context['query'] = self.query
-#         return context
+class CourseDetailView(DetailView):
+    model = Course
+    template_name = 'academy/course_detail.html'
+    context_object_name = 'course'
+    queryset = Course.objects.select_related('teacher').prefetch_related('lessons')
+    pk_url_kwarg = 'course_id'
 
 
-# class CourseDetailView(DetailView):
-#     model = Course
-#     template_name = 'academy/course_detail.html'
-#     context_object_name = 'course'
-#     queryset = Course.objects.select_related('teacher').prefetch_related('lessons')
-#     pk_url_kwarg = 'course_id'
+class TeacherRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        user = self.request.user
+        return user.is_teacher or user.is_superuser
+    
+
+
+class CourseCreateView(TeacherRequiredMixin, CreateView):
+    model = Course
+    form_class = CourseForm
+    extra_context = {'heading': 'ساخت دوره'}
+    template_name = 'academy/course_form.html'
+
+    def form_valid(self, form):
+        form.instance.teacher = self.request.user
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse('course_detail', kwargs={'course_id': self.object.pk})
+
+class LessonCreateView(TeacherRequiredMixin, CreateView):
+    model = Lesson
+    form_class = LessonForm
+    template_name = 'academy/lesson_form.html'
+
