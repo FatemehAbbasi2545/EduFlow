@@ -1,11 +1,11 @@
 from django.shortcuts import get_object_or_404
 from django.views.generic import TemplateView, ListView, DetailView, CreateView
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse
 from django.utils.functional import cached_property
 
 from .models import Course, Lesson
 from .forms import CourseSearchForm, CourseForm, LessonForm
+from .mixins import TeacherRequiredMixin
 
 class HomeView(TemplateView):
     template_name = 'academy/home.html'
@@ -23,7 +23,7 @@ class CourseListView(ListView):
     model = Course
     template_name = 'academy/course_list.html'
     context_object_name = 'courses'
-    queryset = Course.objects.select_related('teacher').prefetch_related('lessons')
+    queryset = Course.objects.all() 
     ordering = 'created_at'
 
     def get_queryset(self):
@@ -50,23 +50,18 @@ class CourseDetailView(DetailView):
     pk_url_kwarg = 'course_id'
 
 
-class TeacherRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
-    def test_func(self):
-        user = self.request.user
-        return user.is_teacher or user.is_superuser
-    
 
 class CourseCreateView(TeacherRequiredMixin, CreateView):
     model = Course
     form_class = CourseForm
     extra_context = {'heading': 'ساخت دوره'}
-    template_name = 'academy/course_form.html'
+    template_name = 'academy/course_create_form.html'
 
     def form_valid(self, form):
         form.instance.teacher = self.request.user
         return super().form_valid(form)
 
-    def get_success_url(self):
+    def get_success_url(self):        
         return reverse('course_detail', kwargs={'course_id': self.object.pk})
 
 
@@ -74,13 +69,13 @@ class LessonCreateView(TeacherRequiredMixin, CreateView):
     model = Lesson
     form_class = LessonForm
     extra_context = {'heading': 'افزودن درس'}
-    template_name = 'academy/create_form.html.html'
+    template_name = 'academy/create_lesson_form.html'
 
-    @cached_property
-    def course(self):
-        return get_object_or_404(
-            Course, pk=self.kwargs['course_id'], teacher=self.request.user
-        )
+    # @cached_property
+    # def course(self):
+    #     return get_object_or_404(
+    #         Course, pk=self.kwargs['course_id'], teacher=self.request.user
+    #     )
 
     def get_context_data(self, **kwargs):
         return super().get_context_data(course=self.course, **kwargs)

@@ -6,7 +6,7 @@ class Course(models.Model):
     title = models.CharField(max_length=200, verbose_name='عنوان دوره')
     description = models.TextField(verbose_name='توضیحات')
     created_at = models.DateTimeField(auto_now_add=True)
-
+    
     teacher = models.ForeignKey(User, on_delete=models.CASCADE, related_name='courses')
 
     def __str__(self):
@@ -17,7 +17,7 @@ class Lesson(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
     order = models.PositiveIntegerField(default=0)
-
+    
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='lessons')
 
     def __str__(self):

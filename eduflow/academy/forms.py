@@ -25,6 +25,14 @@ class CourseForm(forms.ModelForm):
         },
         widgets = {'description': forms.Textarea(attrs={'rows': 6})}
 
+    def clean_title(self):
+        title = self.cleaned_data['title']
+
+        if len(title) < 5:
+            raise forms.ValidationError('عنوان دوره باید حداقل 5 کاراکتر باشد.')
+
+        return title
+
 
 class LessonForm(forms.ModelForm):
     class Meta:
