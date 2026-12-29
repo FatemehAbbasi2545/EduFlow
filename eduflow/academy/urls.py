@@ -9,4 +9,3 @@ urlpatterns = [
     path('courses/', views.CourseListView.as_view(), name='course_list'),
     path('courses/<int:course_id>/', views.CourseDetailView.as_view(), name='course_detail'),
 ]
-
