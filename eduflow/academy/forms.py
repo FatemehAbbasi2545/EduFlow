@@ -1,6 +1,6 @@
 from django import forms
 
-from eduflow.academy.models import Course, Lesson
+from .models import Course, Lesson
 
 class CourseSearchForm(forms.Form):
     q = forms.CharField(
